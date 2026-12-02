@@ -71,7 +71,7 @@
     document.getElementById("refresh").onclick = (e) => { e.preventDefault(); load(); };
     document.getElementById("out").onclick = (e) => { e.preventDefault(); store.del("code"); S.code = null; clearInterval(S.timer); S.timer = null; document.getElementById("me").innerHTML = ""; signIn(); };
     const tabs = [["overview", "Übersicht"], ["players", `Lernende (${d.players.length})`], ["quiz", `Einstiegsquiz (${d.players.filter((x) => x.quiz_latest).length}/${d.players.length})`], ["duels", `Duelle (${d.duels.filter((x) => x.status === "open").length} offen)`], ["admin", "Verwaltung"]];
-    $main.innerHTML = `<div class="ttabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${S.tab === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div><div id="status" class="err"></div><div id="view"></div>`;
+    $main.innerHTML = `<div class="ttabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${S.tab === k ? "on" : ""}">${esc(l)}</button>`).join("")}<a class="btn small alt" href="partner-lehrer.html" style="text-decoration:none">🤝 Partnerwahl</a></div><div id="status" class="err"></div><div id="view"></div>`;
     $main.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { S.tab = b.dataset.t; render(); }));
     ({ overview, players, quiz, duels, admin })[S.tab](document.getElementById("view"));
   }

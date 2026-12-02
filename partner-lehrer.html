@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Partnerwahl – Lehrkraft</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3b879c">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+  <style>
+    body { padding-bottom: 24px; }
+    main { max-width: 1100px; }
+    .ttabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    .ttabs button { font: inherit; border: 2px solid var(--petrol); background: #fff; color: var(--petrol); border-radius: 99px; padding: 7px 16px; cursor: pointer; }
+    .ttabs button.on { background: var(--petrol); color: #fff; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .kpis .card { margin: 0; }
+    .pinbox { font-size: 44px; font-weight: 700; letter-spacing: 10px; color: var(--petrol); font-variant-numeric: tabular-nums; }
+    .scroll { overflow-x: auto; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 15px; }
+    table.t th, table.t td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    table.t th { color: var(--muted); font-weight: 700; font-size: 13px; }
+    tr.test td { color: var(--muted); font-style: italic; }
+    tr.g-ok td { background: #eef9f2; } tr.g-mid td { background: #fbf6dc; } tr.g-bad td { background: #fbe7e5; }
+    .rk { display: inline-block; min-width: 22px; text-align: center; border-radius: 6px; font-size: 12px; font-weight: 700; padding: 1px 5px; margin-left: 4px; }
+    .rk1 { background: #2e9e5b; color: #fff; } .rk2 { background: #8cc63f; color: #fff; } .rk3 { background: #d1d569; color: #1d2b31; } .rk0 { background: #e6e6e6; color: #777; }
+    .who { cursor: pointer; border-radius: 8px; padding: 3px 6px; border: 2px solid transparent; }
+    .who.sel { border-color: var(--cyan); background: #e8f7fc; }
+    .jobbar { display: grid; grid-template-columns: 220px 1fr 34px; gap: 8px; align-items: center; margin: 4px 0; font-size: 15px; }
+    .jobbar div.b { height: 18px; background: var(--cyan); border-radius: 6px; }
+    .note { font-size: 14px; color: var(--muted); }
+    input.small { font: inherit; padding: 7px 10px; border: 2px solid var(--line); border-radius: 10px; }
+    @media print {
+      header.top, .ttabs, .noprint, button { display: none !important; }
+      body { background: #fff; } .card { box-shadow: none; padding: 0; }
+      tr.g-ok td, tr.g-mid td, tr.g-bad td { background: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">🤝 Partnerwahl · Lehrkraft</div>
+    <div class="me" id="me"></div>
+  </header>
+  <main id="main"></main>
+  <script src="data.js?v=6"></script>
+  <script src="partner-lehrer.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Oral Exam – Your choice</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3b879c">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+  <style>
+    body { padding-bottom: 30px; }
+    .steps { display: flex; gap: 6px; margin: 4px 0 14px; }
+    .steps span { flex: 1; height: 8px; border-radius: 99px; background: var(--line); }
+    .steps span.on { background: var(--cyan); }
+    .course { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .course button { font: inherit; font-size: 26px; font-weight: 700; padding: 22px 10px; border-radius: 16px; border: 3px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+    .course button.on { border-color: var(--cyan); background: #e8f7fc; }
+    input.pin { font: inherit; font-size: 30px; letter-spacing: 12px; text-align: center; width: 190px; padding: 10px; border: 2px solid var(--line); border-radius: 12px; }
+    input.pin:focus { outline: none; border-color: var(--cyan); }
+    select.big { width: 100%; font: inherit; font-size: 20px; padding: 13px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink); -webkit-appearance: none; appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--petrol) 50%), linear-gradient(135deg, var(--petrol) 50%, transparent 50%);
+      background-position: calc(100% - 22px) 50%, calc(100% - 15px) 50%; background-size: 7px 7px; background-repeat: no-repeat; }
+    select.big:focus { outline: none; border-color: var(--cyan); }
+    .jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .jobs button { font: inherit; padding: 14px 8px; border-radius: 14px; border: 3px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+    .jobs button .i { font-size: 38px; display: block; }
+    .jobs button b { display: block; font-size: 17px; margin-top: 4px; }
+    .jobs button small { color: var(--muted); font-size: 13px; }
+    .jobs button.on { border-color: var(--ok); background: #e3f5ea; }
+    .wish { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .wish .n { width: 46px; height: 46px; border-radius: 50%; background: var(--petrol); color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+    .sum td { padding: 9px 6px; border-bottom: 1px solid var(--line); font-size: 18px; }
+    .sum td:first-child { color: var(--muted); width: 45%; }
+    .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">🤝 Oral Exam · Your choice</div>
+    <div class="me" id="me"></div>
+  </header>
+  <main id="main"></main>
+  <script src="data.js?v=6"></script>
+  <script src="partner.js?v=6"></script>
+</body>
+</html>
