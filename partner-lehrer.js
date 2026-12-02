@@ -39,7 +39,16 @@
     for (const q of group) if (q !== p) best = Math.max(best, VAL[rank(p, q)]);
     return best ? 100 + best : 0;
   }
-  const groupScore = (g) => g.reduce((s, p) => s + personScore(p, g), 0);
+  // Gleicher Wunschjob in einer Gruppe: Abzug 60 je Paar. Kleiner als ein erfüllter Wunsch (100), also gehen
+  // Partnerwünsche vor; unter gleich guten Lösungen werden gleiche Jobs vermieden (Vorgabe: Paare ohne gleichen Wunschjob).
+  const SAME_JOB = 60;
+  const jobOf = (id) => (byId(id) || {}).job || null;
+  function sameJobs(g) {
+    let n = 0;
+    for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) { const a = jobOf(g[i]); if (a && a === jobOf(g[j])) n++; }
+    return n;
+  }
+  const groupScore = (g) => g.reduce((s, p) => s + personScore(p, g), 0) - SAME_JOB * sameJobs(g);
 
   function loadSaved() {
     const saved = S.data && S.data.pairs && S.data.pairs[S.course];
@@ -85,7 +94,7 @@
       let b = 0; for (const q of g) if (q !== p) { const k = rank(p, q); if (k && (!b || k < b)) b = k; }
       if (b) got[b]++; else noWish++;
     }
-    return { got, noWish, open };
+    return { got, noWish, open, same: pairs.filter((g) => sameJobs(g)).length };
   }
 
   // ------------------------------------------------------------------ Ansicht
@@ -156,7 +165,7 @@
     if (!S.pairs) return h + `<div class="card"><p class="muted">Noch keine Einteilung für ${esc(S.course)}.</p></div>`;
     const st = stats(S.pairs); const saved = S.data.pairs && S.data.pairs[S.course];
     h += `<div class="card"><h2 style="margin-top:0">Einteilung ${esc(S.course)} ${S.dirty ? '<span class="badge" style="background:#fbf6dc">nicht gespeichert</span>' : saved ? `<span class="badge">gespeichert ${new Date(saved.saved_at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span>` : ""}</h2>
-      <p>Wunsch 1: <b>${st.got[1]}</b> · Wunsch 2: <b>${st.got[2]}</b> · Wunsch 3: <b>${st.got[3]}</b> · <span style="color:var(--bad)">keinen Wunsch: <b>${st.noWish}</b></span> · ohne Abgabe: ${st.open}</p>
+      <p>Wunsch 1: <b>${st.got[1]}</b> · Wunsch 2: <b>${st.got[2]}</b> · Wunsch 3: <b>${st.got[3]}</b> · <span style="color:var(--bad)">keinen Wunsch: <b>${st.noWish}</b></span> · ohne Abgabe: ${st.open} · <span style="color:${st.same ? "var(--bad)" : "inherit"}">gleicher Wunschjob: <b>${st.same}</b></span></p>
       <p class="note noprint">Zum Tauschen auf einen Namen tippen, dann auf einen zweiten. Grün: alle haben einen Wunsch · gelb: jemand ohne Abgabe · rot: jemand bekommt keinen Wunsch.</p>
       <div class="scroll"><table class="t"><tr><th>#</th><th>Person</th><th>Partner:in</th><th></th><th>Wunschjobs</th></tr>
       ${S.pairs.map((g, i) => {
@@ -164,7 +173,7 @@
         const cell = (p) => { const others = g.filter((q) => q !== p); const k = Math.min(...others.map((q) => rank(p, q) || 9));
           return `<span class="who ${S.sel === p ? "sel" : ""}" data-who="${p}">${esc(nm(p))}</span><span class="rk rk${k === 9 ? 0 : k}" title="Platz, den diese Person ihrer Partnerin/ihrem Partner gegeben hat">${k === 9 ? ((byId(p) || {}).job ? "–" : "?") : k}</span>`; };
         return `<tr class="${cls}"><td>${i + 1}</td><td>${cell(g[0])}</td><td>${cell(g[1])}</td><td>${g[2] ? "+ " + cell(g[2]) + ' <span class="badge">Dreiergruppe</span>' : ""}</td>
-          <td>${g.map((p) => jobIcon((byId(p) || {}).job)).join(" ")}</td></tr>`;
+          <td>${g.map((p) => jobIcon((byId(p) || {}).job)).join(" ")}${sameJobs(g) ? ' <span class="badge" style="background:#fbe7e5">gleicher Job</span>' : ""}</td></tr>`;
       }).join("")}</table></div>
       <p class="note">Zahl hinter dem Namen = Platz, auf den diese Person ihre Partnerin/ihren Partner gewählt hat; – = nicht gewählt; ? = keine Abgabe.</p></div>`;
     return h;
